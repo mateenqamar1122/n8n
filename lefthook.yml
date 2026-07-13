@@ -2,21 +2,21 @@ pre-commit:
   commands:
     biome_check:
       glob: 'packages/**/*.{js,ts,json}'
-      run: pnpm biome check --write --no-errors-on-unmatched --files-ignore-unknown=true --colors=off {staged_files}
+      run: npm biome check --write --no-errors-on-unmatched --files-ignore-unknown=true --colors=off {staged_files}
       stage_fixed: true
       skip:
         - merge
         - rebase
     prettier_check:
       glob: 'packages/**/*.{vue,yml,md,css,scss}'
-      run: pnpm prettier --write --ignore-unknown --no-error-on-unmatched-pattern {staged_files}
+      run: npm prettier --write --ignore-unknown --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
       skip:
         - merge
         - rebase
     styles_check:
       glob: 'packages/**/*.{scss,sass,vue}'
-      run: pnpm lint:styles:fix
+      run: npm lint:styles:fix
       skip:
         - merge
         - rebase
@@ -54,13 +54,13 @@ pre-commit:
       glob: 'packages/@n8n/db/src/migrations/{common,postgresdb,sqlite}/*.ts'
       run: |
         files=$(echo "{staged_files}" | tr ' ' ',')
-        CODE_HEALTH_CHANGED_FILES="$files" pnpm --filter=@n8n/code-health check --rule=migration-timestamp
+        CODE_HEALTH_CHANGED_FILES="$files" npm --filter=@n8n/code-health check --rule=migration-timestamp
       skip:
         - merge
         - rebase
     db_schema_check:
       glob: 'packages/@n8n/db/src/migrations/{common,postgresdb,sqlite}/*.ts'
-      run: pnpm run db:schema:check:sqlite
+      run: npm run db:schema:check:sqlite
       skip:
         - merge
         - rebase
@@ -68,5 +68,5 @@ pre-commit:
       glob: 'packages/testing/playwright/**/*.ts'
       run: |
         files=$(echo {staged_files} | tr ' ' ',')
-        pnpm --filter=n8n-playwright janitor --files="$files"
+        npm --filter=n8n-playwright janitor --files="$files"
       skip: true # Disabled for now - enable when baseline is committed
